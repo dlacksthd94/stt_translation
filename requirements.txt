@@ -1,0 +1,7 @@
+soundcard
+numpy<2
+PySide6
+scipy
+google-cloud-speech
+google-cloud-translate
+faster-whisper

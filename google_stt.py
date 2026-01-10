@@ -6,6 +6,7 @@ import numpy as np
 import soundcard as sc
 from scipy.signal import resample_poly
 from google.cloud import speech
+from pprint import pprint
 
 from google_translation import GoogleTranslator
 
@@ -13,16 +14,20 @@ from google_translation import GoogleTranslator
 CAPTURE_SR = 48000
 STT_SR = 16000
 CHUNK_MS = 1000
-LANGUAGE_CODE = "en-US"
-INTERIM_RESULTS = True
+# LANGUAGE_CODE, SOURCE_LANG, TARGET_LANG = "en-US", "en", "ko"
+LANGUAGE_CODE, SOURCE_LANG, TARGET_LANG = "ko-KR", "ko", "en"
+INTERIM_RESULTS = False
 
 
 def pick_loopback_mic():
     mics = sc.all_microphones(include_loopback=True)
+    pprint(mics)
     loopbacks = [m for m in mics if m.isloopback]
+    pprint(loopbacks)
     if not loopbacks:
         raise RuntimeError("Loopback(시스템 사운드 캡처) 장치를 찾지 못했습니다.")
-    return loopbacks[0]
+    return loopbacks[1]
+    # return mics[5]
 
 
 def float_to_int16_bytes(x: np.ndarray) -> bytes:
@@ -40,6 +45,7 @@ def audio_chunk_generator():
     with mic.recorder(samplerate=CAPTURE_SR) as rec:
         while True:
             data = rec.record(numframes=frames_per_chunk)
+            # print(data.sum())
             if data.ndim == 2 and data.shape[1] > 1:
                 mono = data.mean(axis=1)
             else:
@@ -86,7 +92,7 @@ def run_google_streaming_stt(text_q: "queue.Queue[str]"):
             yield speech.StreamingRecognizeRequest(audio_content=chunk)
 
     # 번역기 (final만 사용)
-    translator = GoogleTranslator(source_lang="en", target_lang="ko")
+    translator = GoogleTranslator(source_lang=SOURCE_LANG, target_lang=TARGET_LANG)
 
     # 표시 상태
     final_ko_buffer = ""   # 번역된 확정 자막(누적)
@@ -114,6 +120,7 @@ def run_google_streaming_stt(text_q: "queue.Queue[str]"):
                 continue
 
             text_en = _sanitize_transcript(result.alternatives[0].transcript)
+            print(text_en)
 
             # 빈/무의미 텍스트는 무시
             if not text_en or not _has_visible_text(text_en):

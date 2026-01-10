@@ -18,8 +18,8 @@ class GoogleTranslator:
         self,
         project_id: Optional[str] = None,
         location: str = "global",
-        source_lang: str = "en",
-        target_lang: str = "ko",
+        source_lang: str = "ko",
+        target_lang: str = "en",
     ):
         self.project_id = project_id or os.environ.get("GOOGLE_CLOUD_PROJECT")
         if not self.project_id:

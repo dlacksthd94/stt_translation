@@ -1,3 +1,9 @@
+source ~/miniconda3/etc/profile.d/conda.sh
+
+conda clean --all -y
+pip cache purge
+
 conda create -n lt python=3.12 -y
 
-pip install soundcard numpy PySide6 faster-whisper scipy google-cloud-speech google-cloud-translate
+conda activate lt
+pip install -r requirements.txt

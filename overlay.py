@@ -6,9 +6,9 @@ class Overlay(QtWidgets.QWidget):
     def __init__(
         self,
         text_q: "queue.Queue[str]",
-        min_w: int = 1300,
-        max_w: int = 1300,
-        max_h: int = 300,          # ✅ 최대 높이(픽셀)
+        min_w: int = 1800,
+        max_w: int = 1800,
+        max_h: int = 500,          # ✅ 최대 높이(픽셀)
         keep_last_lines: int = 6,  # ✅ 텍스트 자체도 너무 길어지면 마지막 N줄만 유지(안정적)
     ):
         super().__init__()
@@ -42,9 +42,9 @@ class Overlay(QtWidgets.QWidget):
         self.text.setStyleSheet("""
             QPlainTextEdit {
                 color: white;
-                font-size: 28px;
+                font-size: 50px;
                 background: rgba(0,0,0,150);
-                border-radius: 12px;
+                border-radius: 20px;
                 padding: 12px 18px;
             }
         """)

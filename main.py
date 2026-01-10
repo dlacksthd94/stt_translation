@@ -6,6 +6,9 @@ from PySide6 import QtWidgets
 from overlay import Overlay
 from google_stt import run_google_streaming_stt
 
+SOURCE_LANG, TARGET_LANG = 'en', 'ko'
+SOURCE_LANG, TARGET_LANG = 'en', 'ko'
+
 def main():
     # 서비스키 환경변수 체크
     if not os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):
